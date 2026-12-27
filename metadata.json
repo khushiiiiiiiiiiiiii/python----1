@@ -1,0 +1,6 @@
+{
+  "name": "PinkPy Academy",
+  "description": "A pastel-pink Barbie & anime interactive Python professor, complete DSA curriculum, step-by-step algorithm visualizer studio, and virtual crown learning academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
