@@ -1,4 +1,5 @@
 import type { ExerciseItem, LessonContent } from "../types/academy";
+import { MODULE_1_EXTRA_LESSONS } from "./module1Lessons";
 
 function ex(
   id: string,
@@ -13,6 +14,7 @@ function ex(
 }
 
 export const FEATURED_LESSONS: Record<string, LessonContent> = {
+  ...MODULE_1_EXTRA_LESSONS,
   "py-m1-t1": {
     source: "built-in",
     crownTitle: "First Spark Tiara",

@@ -8,13 +8,20 @@ import {
   generateStructuredJson,
 } from "./server/gemini.ts";
 
-dotenv.config();
+dotenv.config({ path: [".env.local", ".env"] });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
+
+app.get("/api/health", (_req, res) => {
+  res.json({
+    ok: true,
+    aiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+  });
+});
 
 const PROFESSOR_SYSTEM_INSTRUCTION = `
 You are Professor Satoru, an elite university Computer Science professor and staff software engineer inside PinkPy Academy — a charming, encouraging, crystal-clear Python & Data Structures and Algorithms academy.
